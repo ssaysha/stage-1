@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aisha Salisu Sulaiman - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        nav button {
+            padding: 0.75rem 1.5rem;
+            background: #f7fafc;
+            border: 2px solid #667eea;
+            color: #667eea;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+
+        nav button:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        nav button.active {
+            background: #667eea;
+            color: white;
+        }
+
+        nav button:focus-visible {
+            outline: 3px solid #fbd38d;
+            outline-offset: 2px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Profile Card Styles */
+        .profile-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 2rem;
+        }
+
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+            text-align: center;
+        }
+
+        .avatar-container img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #667eea;
+        }
+
+        .profile-info h1 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info p {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 0.75rem;
+        }
+
+        .timestamp {
+            font-size: 0.875rem;
+            color: #718096;
+            font-family: 'Courier New', monospace;
+        }
+
+        .social-links {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .social-links h2 {
+            color: #2d3748;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 0.375rem;
+            border: 2px solid #667eea;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .social-links a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .lists-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .list-section {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .list-section h2 {
+            color: #2d3748;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .list-section ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .list-section li {
+            color: #4a5568;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 0.25rem;
+            border-left: 3px solid #667eea;
+        }
+
+        .list-section.dislikes li {
+            border-left-color: #f56565;
+        }
+
+        /* Contact Page Styles */
+        .contact-page {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-page h1 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-page > p {
+            color: #4a5568;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        input.error,
+        textarea.error {
+            border-color: #f56565;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .error-message {
+            color: #f56565;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            background: #c6f6d5;
+            border: 2px solid #48bb78;
+            color: #22543d;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .submit-btn {
+            background: #667eea;
+            color: white;
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* About Page Styles */
+        .about-page {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-page h1 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .about-section {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .about-section h2 {
+            color: #2d3748;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-section p,
+        .about-section ul {
+            color: #4a5568;
+            line-height: 1.8;
+        }
+
+        .about-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .about-section li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .about-section li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 640px) {
+            .lists-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .profile-header {
+                flex-direction: row;
+                text-align: left;
+                align-items: flex-start;
+            }
+
+            .avatar-container img {
+                width: 180px;
+                height: 180px;
+            }
+
+            .profile-info {
+                flex: 1;
+            }
+
+            .card-content,
+            .contact-page,
+            .about-page {
+                padding: 2.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .card-content,
+            .contact-page,
+            .about-page {
+                padding: 3rem;
+            }
+        }
+
+        *:focus-visible {
+            outline: 3px solid #fbd38d;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><button onclick="showPage('home')" class="active" id="nav-home">Home</button></li>
+            <li><button onclick="showPage('about')" id="nav-about">About Me</button></li>
+            <li><button onclick="showPage('contact')" id="nav-contact">Contact</button></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Home Page (Profile Card) -->
+        <div id="home" class="page active">
+            <article class="profile-card" data-testid="test-profile-card">
+                <div class="card-content">
+                    <header class="profile-header">
+                        <figure class="avatar-container">
+                            <img 
+                                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" 
+                                alt="Profile photo of Aisha Salisu Sulaiman"
+                                data-testid="test-user-avatar"
+                            >
+                        </figure>
+                        
+                        <div class="profile-info">
+                            <h1 data-testid="test-user-name">Aisha Salisu Sulaiman</h1>
+                            <p data-testid="test-user-bio">
+                                Computer science graduate and frontend developer from Bauchi, Nigeria. 
+                                I love solving problems using technology and creating meaningful digital 
+                                experiences. Passionate about Quran recitation, programming, and continuous learning.
+                            </p>
+                            <div class="timestamp" data-testid="test-user-time" id="timestamp"></div>
+                        </div>
+                    </header>
+
+                    <nav class="social-links" data-testid="test-user-social-links" aria-label="Social media links">
+                        <h2>Connect With Me</h2>
+                        <ul>
+                            <li>
+                                <a 
+                                    href="https://www.linkedin.com/in/aishatu-salisu-suleiman-223b47231" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    data-testid="test-user-social-linkedin"
+                                >
+                                    LinkedIn
+                                </a>
+                            </li>
+                            <li>
+                                <a 
+                                    href="https://github.com/ssaysha" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    data-testid="test-user-social-github"
+                                >
+                                    GitHub
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <div class="lists-container">
+                        <section class="list-section" data-testid="test-user-hobbies">
+                            <h2>Hobbies & Interests</h2>
+                            <ul>
+                                <li>Quran recitation</li>
+                                <li>Programming and coding</li>
+                                <li>Reading</li>
+                                <li>Resting in a silent environment</li>
+                                <li>Listening to stories</li>
+                            </ul>
+                        </section>
+
+                        <section class="list-section dislikes" data-testid="test-user-dislikes">
+                            <h2>Dislikes</h2>
+                            <ul>
+                                <li>Noise and distractions</li>
+                                <li>Discouragement</li>
+                                <li>Dishonesty</li>
+                                <li>Disrespect</li>
+                                <li>Being interrupted</li>
+                            </ul>
+                        </section>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- About Me Page -->
+        <div id="about" class="page">
+            <main class="about-page" data-testid="test-about-page">
+                <h1>About Me</h1>
+
+                <section class="about-section" data-testid="test-about-bio">
+                    <h2>My Background</h2>
+                    <p>
+                        My name is Aishatu Salisu Suleiman. I was brought up in Bauchi State, Nigeria, and I 
+                        hold a Bachelor of Technology (B.Tech) degree in Computer Science. I'm passionate about 
+                        technology and always eager to learn something new. I enjoy coding, solving problems, and 
+                        staying curious about how things work in the digital world.
+                    </p>
+                    <p>
+                        One of the things I love most is sharing knowledge—whether it's helping someone understand 
+                        a tech concept or just exchanging ideas with others. I believe that learning is even more 
+                        powerful when it's shared. Outside of tech, I enjoy listening to interesting conversations 
+                        and gists. I see it as a way to learn from different perspectives.
+                    </p>
+                    <p>
+                        I'm working towards using my skills not only to grow professionally but also to inspire 
+                        others, especially young women, to explore opportunities in technology.
+                    </p>
+                </section>
+
+                <section class="about-section" data-testid="test-about-goals">
+                    <h2>What Motivates Me to Join This Program</h2>
+                    <p>
+                        A journey of a thousand miles begins with just a step. I joined AltSchool because I'm 
+                        passionate about technology and strongly believe in continuous learning and self-development. 
+                        Although I already have a background in Computer Science, I realized that having a degree 
+                        alone isn't enough in a fast-evolving tech world. I wanted to go beyond theory and gain 
+                        hands-on experience in building real-world solutions—and that is exactly what AltSchool offers.
+                    </p>
+                    <p>
+                        The program provides a practical, project-based approach to learning, which I find very 
+                        valuable. I also love that it connects students with a community of mentors, peers, and 
+                        professionals who are all working towards similar goals. This kind of environment motivates 
+                        me to push myself and stay consistent.
+                    </p>
+                    <p>
+                        One of my main reasons for joining AltSchool is to add to the skills I already have, 
+                        especially in software development, problem-solving, and collaboration. I want to become 
+                        more confident in building applications from scratch and to keep up with current technologies 
+                        and tools. I believe AltSchool will help me achieve these goals and prepare me for a 
+                        successful career in tech.
+                    </p>
+                </section>
+
+                <section class="about-section" data-testid="test-about-confidence">
+                    <h2>Areas Where I Need to Build Confidence</h2>
+                    <ul>
+                        <li>Complex state management in large applications</li>
+                        <li>Performance optimization and debugging intricate issues</li>
+                        <li>Working with backend APIs and understanding full-stack integration</li>
+                        <li>Speaking up in technical discussions and defending my ideas</li>
+                        <li>Time management when juggling multiple projects and deadlines</li>
+                        <li>Navigating imposter syndrome and trusting my capabilities</li>
+                        <li>Testing strategies and writing comprehensive test suites</li>
+                    </ul>
+                </section>
+
+                <section class="about-section" data-testid="test-about-future-note">
+                    <h2>Note to My Future Self</h2>
+                    <p>
+                        Dear Future Aisha,
+                    </p>
+                    <p>
+                        Remember this moment. Remember the courage it took to start, the dedication to keep 
+                        going, and the faith that kept you grounded. You've come so far, and every challenge 
+                        you faced was a stepping stone to where you are now. I hope you look back at these 
+                        early days with pride, knowing that you pushed through the doubts and uncertainties.
+                    </p>
+                    <p>
+                        Never forget why you started: to create meaningful impact through technology, to 
+                        support your family, and to prove to yourself that you can achieve anything you set 
+                        your mind to. Stay humble, keep learning, and always make time for what matters most—
+                        your faith, your family, and your personal growth.
+                    </p>
+                    <p>
+                        The journey has been worth it. Keep going strong! 💜
+                    </p>
+                </section>
+
+                <section class="about-section" data-testid="test-about-extra">
+                    <h2>Additional Thoughts</h2>
+                    <p>
+                        I believe that success is not just about technical skills but also about character, 
+                        perseverance, and the ability to lift others as you climb. I want to be known not 
+                        just as a skilled developer, but as someone who contributed positively to her community, 
+                        mentored others, and remained true to her values.
+                    </p>
+                    <p>
+                        My quiet nature is not a weakness—it's where I find my strength. In silence, I reflect, 
+                        learn, and recharge. I'm learning to balance my need for peace with the demands of 
+                        collaboration in tech. Every day is an opportunity to grow, and I'm grateful for this 
+                        journey.
+                    </p>
+                </section>
+            </main>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page">
+            <div class="contact-page">
+                <h1>Contact Me</h1>
+                <p>Have a question or want to work together? Feel free to reach out!</p>
+
+                <div class="success-message" data-testid="test-contact-success" id="successMessage">
+                    Thank you for your message! I'll get back to you as soon as possible.
+                </div>
+
+                <form id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName"
+                            data-testid="test-contact-name"
+                            aria-describedby="nameError"
+                            required
+                        >
+                        <div 
+                            class="error-message" 
+                            id="nameError" 
+                            data-testid="test-contact-error-name"
+                        >
+                            Please enter your full name.
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email"
+                            data-testid="test-contact-email"
+                            aria-describedby="emailError"
+                            required
+                        >
+                        <div 
+                            class="error-message" 
+                            id="emailError" 
+                            data-testid="test-contact-error-email"
+                        >
+                            Please enter a valid email address.
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input 
+                            type="text" 
+                            id="subject" 
+                            name="subject"
+                            data-testid="test-contact-subject"
+                            aria-describedby="subjectError"
+                            required
+                        >
+                        <div 
+                            class="error-message" 
+                            id="subjectError" 
+                            data-testid="test-contact-error-subject"
+                        >
+                            Please enter a subject.
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea 
+                            id="message" 
+                            name="message"
+                            data-testid="test-contact-message"
+                            aria-describedby="messageError"
+                            required
+                        ></textarea>
+                        <div 
+                            class="error-message" 
+                            id="messageError" 
+                            data-testid="test-contact-error-message"
+                        >
+                            Please enter a message (at least 10 characters).
+                        </div>
+                    </div>
+
+                    <button 
+                        type="submit" 
+                        class="submit-btn"
+                        data-testid="test-contact-submit"
+                    >
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update timestamp
+        function updateTimestamp() {
+            const timestampEl = document.getElementById('timestamp');
+            const currentTime = Date.now();
+            timestampEl.textContent = `Current time: ${currentTime}ms`;
+        }
+
+        updateTimestamp();
+        setInterval(updateTimestamp, 1000);
+
+        // Page navigation
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            const navButtons = document.querySelectorAll('nav button');
+            
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            navButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(pageName).classList.add('active');
+            document.getElementById('nav-' + pageName).classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Form validation
+        const form = document.getElementById('contactForm');
+        const fullName = document.getElementById('fullName');
+        const email = document.getElementById('email');
+        const subject = document.getElementById('subject');
+        const message = document.getElementById('message');
+        const successMessage = document.getElementById('successMessage');
+
+        function validateEmail(emailValue) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(emailValue);
+        }
+
+        function showError(input, errorId) {
+            input.classList.add('error');
+            document.getElementById(errorId).classList.add('show');
+        }
+
+        function hideError(input, errorId) {
+            input.classList.remove('error');
+            document.getElementById(errorId).classList.remove('show');
+        }
+
+        function validateField(input, errorId, validationFn) {
+            if (validationFn()) {
+                hideError(input, errorId);
+                return true;
+            } else {
+                showError(input, errorId);
+                return false;
+            }
+        }
+
+        fullName.addEventListener('blur', () => {
+            validateField(fullName, 'nameError', () => fullName.value.trim() !== '');
+        });
+
+        email.addEventListener('blur', () => {
+            validateField(email, 'emailError', () => validateEmail(email.value.trim()));
+        });
+
+        subject.addEventListener('blur', () => {
+            validateField(subject, 'subjectError', () => subject.value.trim() !== '');
+        });
+
+        message.addEventListener('blur', () => {
+            validateField(message, 'messageError', () => message.value.trim().length >= 10);
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            successMessage.classList.remove('show');
+            
+            const isNameValid = validateField(
+                fullName, 
+                'nameError', 
+                () => fullName.value.trim() !== ''
+            );
+            
+            const isEmailValid = validateField(
+                email, 
+                'emailError', 
+                () => validateEmail(email.value.trim())
+            );
+            
+            const isSubjectValid = validateField(
+                subject, 
+                'subjectError', 
+                () => subject.value.trim() !== ''
+            );
+            
+            const isMessageValid = validateField(
+                message, 
+                'messageError', 
+                () => message.value.trim().length >= 10
+            );
+            
+            if (isNameValid && isEmailValid && isSubjectValid && isMessageValid) {
+                successMessage.classList.add('show');
+                form.reset();
+                
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
